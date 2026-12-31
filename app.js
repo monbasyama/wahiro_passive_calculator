@@ -12,7 +12,7 @@ const PASSIVE_STATS = [
   { key: 'agility', label: '素早さ', shortLabel: '早' },
   { key: 'hp', label: 'HP', shortLabel: 'HP' },
   { key: 'sp', label: 'SP', shortLabel: 'SP' },
-  { key: 'crt', label: '運', shortLabel: '運' }
+  { key: 'crt', label: 'CR', shortLabel: 'CR' }
 ];
 const MONSTER_DATA_VERSION = '2026-12-wahiro-initial-1';
 const MONSTER_MANAGER_PASSWORD = '0888';
@@ -95,7 +95,7 @@ function renderSecondPassiveSummary(monster) {
           <span>第2素早さ: ${secondPassive.agility}</span>
           <span>第2HP: ${secondPassive.hp}</span>
           <span>第2SP: ${secondPassive.sp}</span>
-          <span>第2運: ${secondPassive.crt}</span>
+          <span>第2CR: ${secondPassive.crt}</span>
         </div>`;
 }
 
@@ -299,13 +299,13 @@ function getUi() {
     monsterAgilityInput: document.getElementById('monster-agility'),
     monsterHpInput: document.getElementById('monster-hp'),
     monsterSpInput: document.getElementById('monster-sp'),
-    monster運Input: document.getElementById('monster-crt'),
+    monsterCRInput: document.getElementById('monster-crt'),
     monsterSecondAttackInput: document.getElementById('monster-second-attack'),
     monsterSecondDefenseInput: document.getElementById('monster-second-defense'),
     monsterSecondAgilityInput: document.getElementById('monster-second-agility'),
     monsterSecondHpInput: document.getElementById('monster-second-hp'),
     monsterSecondSpInput: document.getElementById('monster-second-sp'),
-    monsterSecond運Input: document.getElementById('monster-second-crt'),
+    monsterSecondCRInput: document.getElementById('monster-second-crt'),
     monsterWikiUrlInput: document.getElementById('monster-wiki-url'),
     monsterImageUrlInput: document.getElementById('monster-image-url')
   };
@@ -412,7 +412,7 @@ function renderMonsterSearchResults() {
           <span>素早さ: ${monster.agility}</span>
           <span>HP: ${monster.hp}</span>
           <span>SP: ${monster.sp}</span>
-          <span>運: ${monster.crt}</span>
+          <span>CR: ${monster.crt}</span>
         </div>
         ${renderSecondPassiveSummary(monster)}
         ${monster.wikiUrl ? `<a class="monster-wiki-link" href="${escapeHtml(monster.wikiUrl)}" target="_blank" rel="noopener noreferrer">Wikiリンク</a>` : ''}
@@ -462,13 +462,13 @@ function renderMonsterSearchResults() {
       if (ui2.monsterAgilityInput) ui2.monsterAgilityInput.value = monster.agility;
       if (ui2.monsterHpInput) ui2.monsterHpInput.value = monster.hp;
       if (ui2.monsterSpInput) ui2.monsterSpInput.value = monster.sp;
-      if (ui2.monster運Input) ui2.monster運Input.value = monster.crt;
+      if (ui2.monsterCRInput) ui2.monsterCRInput.value = monster.crt;
       if (ui2.monsterSecondAttackInput) ui2.monsterSecondAttackInput.value = secondPassive ? secondPassive.attack : 0;
       if (ui2.monsterSecondDefenseInput) ui2.monsterSecondDefenseInput.value = secondPassive ? secondPassive.defense : 0;
       if (ui2.monsterSecondAgilityInput) ui2.monsterSecondAgilityInput.value = secondPassive ? secondPassive.agility : 0;
       if (ui2.monsterSecondHpInput) ui2.monsterSecondHpInput.value = secondPassive ? secondPassive.hp : 0;
       if (ui2.monsterSecondSpInput) ui2.monsterSecondSpInput.value = secondPassive ? secondPassive.sp : 0;
-      if (ui2.monsterSecond運Input) ui2.monsterSecond運Input.value = secondPassive ? secondPassive.crt : 0;
+      if (ui2.monsterSecondCRInput) ui2.monsterSecondCRInput.value = secondPassive ? secondPassive.crt : 0;
       if (ui2.monsterWikiUrlInput) ui2.monsterWikiUrlInput.value = monster.wikiUrl || '';
       if (ui2.monsterImageUrlInput) ui2.monsterImageUrlInput.value = monster.imageUrl || '';
 
@@ -1350,7 +1350,7 @@ const AI_STAT_KEYWORDS = {
   agility: ['素早さ', 'すばやさ', '素早', '速度', '敏捷'],
   hp: ['hp', 'ＨＰ', '体力'],
   sp: ['sp', 'ＳＰ'],
-  crt: ['運']
+  crt: ['CR', 'クリティカル', '運']
 };
 
 function parseAiStats(text) {
@@ -1607,7 +1607,7 @@ function handleAiSearch(text) {
 
   const statKeys = parseAiStats(cleaned);
   if (!statKeys.length) {
-    appendAiMessage('bot', '対象のステータスを認識できませんでした。「攻撃力」「防御力」「素早さ」「HP」「SP」「運」のいずれかを含めて入力してください。');
+    appendAiMessage('bot', '対象のステータスを認識できませんでした。「攻撃力」「防御力」「素早さ」「HP」「SP」「CR」のいずれかを含めて入力してください。');
     return;
   }
 
@@ -1904,7 +1904,7 @@ function initializeMonsterPage() {
       const agility = Number(ui.monsterAgilityInput ? ui.monsterAgilityInput.value : 0);
       const hp = Number(ui.monsterHpInput ? ui.monsterHpInput.value : 0);
       const sp = Number(ui.monsterSpInput ? ui.monsterSpInput.value : 0);
-      const crt = Number(ui.monster運Input ? ui.monster運Input.value : 0);
+      const crt = Number(ui.monsterCRInput ? ui.monsterCRInput.value : 0);
 
       // 第2パッシブ対象と数値を収集
       const secondPassiveTarget = [];
@@ -1918,7 +1918,7 @@ function initializeMonsterPage() {
         agility: Number(ui.monsterSecondAgilityInput ? ui.monsterSecondAgilityInput.value : 0),
         hp: Number(ui.monsterSecondHpInput ? ui.monsterSecondHpInput.value : 0),
         sp: Number(ui.monsterSecondSpInput ? ui.monsterSecondSpInput.value : 0),
-        crt: Number(ui.monsterSecond運Input ? ui.monsterSecond運Input.value : 0)
+        crt: Number(ui.monsterSecondCRInput ? ui.monsterSecondCRInput.value : 0)
       });
 
       const wikiUrl = sanitizeUrl(ui.monsterWikiUrlInput ? ui.monsterWikiUrlInput.value : '');
