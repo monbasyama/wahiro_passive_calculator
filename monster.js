@@ -22,7 +22,22 @@ const MONSTER_IMAGE_URLS = {
   '前田慶次': 'https://cdn.gamerch.com/contents/wiki/6161/entry/up91vS5p.png',
   '本多忠勝': 'https://cdn.gamerch.com/contents/wiki/6161/entry/WCXzfBr9.png',
   '石川五右衛門': 'https://cdn.gamerch.com/contents/wiki/6161/entry/5OFur9uh.png',
-  'ジャンヌダルク': 'https://cdn.gamerch.com/contents/wiki/6161/entry/wHQ8Jz62.png'
+  'ジャンヌダルク': 'https://cdn.gamerch.com/contents/wiki/6161/entry/wHQ8Jz62.png',
+  'マーリン': 'https://monbasyama.github.io/wahiro_passive_calculator/images/marlin.svg',
+  '服部半蔵': 'https://monbasyama.github.io/wahiro_passive_calculator/images/hattori-hanzo.svg',
+  '出雲阿国': 'https://monbasyama.github.io/wahiro_passive_calculator/images/izumo-okuni.svg',
+  'マタ・ハリ': 'https://monbasyama.github.io/wahiro_passive_calculator/images/mata-hari.svg',
+  'ベンジャミン・フランクリン': 'https://monbasyama.github.io/wahiro_passive_calculator/images/benjamin-franklin.svg',
+  'ニコラ・テスラ': 'https://monbasyama.github.io/wahiro_passive_calculator/images/nikola-tesla.svg',
+  '卑弥呼': 'https://monbasyama.github.io/wahiro_passive_calculator/images/himiko.svg',
+  '金太郎': 'https://monbasyama.github.io/wahiro_passive_calculator/images/kintaro.svg',
+  'ロビン・フッド': 'https://monbasyama.github.io/wahiro_passive_calculator/images/robin-hood.svg',
+  'スパルタクス': 'https://monbasyama.github.io/wahiro_passive_calculator/images/spartacus.svg',
+  '浦島太郎': 'https://monbasyama.github.io/wahiro_passive_calculator/images/urashima-taro.svg',
+  'コロンブス': 'https://monbasyama.github.io/wahiro_passive_calculator/images/columbus.svg',
+  'ハンムラビ': 'https://monbasyama.github.io/wahiro_passive_calculator/images/hammurabi.svg',
+  '真田幸村': 'https://monbasyama.github.io/wahiro_passive_calculator/images/sanada-yukimura.svg',
+  '諸葛孔明': 'https://monbasyama.github.io/wahiro_passive_calculator/images/shokatsu-komei.svg'
 };
 
 const MONSTER_WIKI_URLS = {
