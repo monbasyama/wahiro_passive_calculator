@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ヒーロー管理 | ワーキングヒーローズ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body data-page="monster-manager">
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">ワーキングヒーローズ</p>
+          <h1>ヒーロー管理</h1>
+        </div>
+        <div class="topbar-actions">
+          <a href="index.html" class="secondary-btn inline-link">パーティー画面へ戻る</a>
+        </div>
+      </header>
+
+      <main>
+        <section class="panel active-panel">
+          <div class="section-header">
+            <h2>ヒーロー追加 / 編集</h2>
+          </div>
+
+          <div class="monster-form-card">
+            <form id="monster-form">
+              <input type="hidden" id="monster-id" />
+
+              <div class="field-grid">
+                <div class="field-group">
+                  <label for="monster-name">ヒーロー名</label>
+                  <input id="monster-name" type="text" placeholder="例: 火竜" maxlength="50" required />
+                </div>
+
+                <div class="field-group">
+                  <label for="monster-race">タイプ</label>
+                  <select id="monster-race" required>
+                    <option value="">選択してください</option>
+                    <option value="防衛課">防衛課</option>
+                    <option value="特殊課">特殊課</option>
+                    <option value="機動課">機動課</option>
+                    <option value="サポート課">サポート課</option>
+                    <option value="インテリ課">インテリ課</option>
+                    <option value="ヒーロー課">ヒーロー課</option>
+                    <option value="ダークヒーロー課">ダークヒーロー課</option>
+                  </select>
+                </div>
+
+                <div class="field-group">
+                  <label for="monster-element">属性</label>
+                  <select id="monster-element" required>
+                    <option value="">選択してください</option>
+                    <option value="闇">闇</option>
+                    <option value="火">火</option>
+                    <option value="水">水</option>
+                    <option value="風">風</option>
+                    <option value="無">無</option>
+                    <option value="光">光</option>
+                  </select>
+                </div>
+
+                <div class="field-group full-width">
+                  <label>パッシブ対象（選択なしも可）</label>
+                  <div class="checkbox-group">
+                    <div class="checkbox-section">
+                      <h4>タイプ</h4>
+                      <div class="checkbox-list">
+                        <label><input type="checkbox" name="passive-race" value="防衛課"> 防衛課</label>
+                        <label><input type="checkbox" name="passive-race" value="特殊課"> 特殊課</label>
+                        <label><input type="checkbox" name="passive-race" value="機動課"> 機動課</label>
+                        <label><input type="checkbox" name="passive-race" value="サポート課"> サポート課</label>
+                        <label><input type="checkbox" name="passive-race" value="インテリ課"> インテリ課</label>
+                        <label><input type="checkbox" name="passive-race" value="ヒーロー課"> ヒーロー課</label>
+                        <label><input type="checkbox" name="passive-race" value="ダークヒーロー課"> ダークヒーロー課</label>
+                      </div>
+                    </div>
+
+                    <div class="checkbox-section">
+                      <h4>属性</h4>
+                      <div class="checkbox-list">
+                        <label><input type="checkbox" name="passive-element" value="闇"> 闇</label>
+                        <label><input type="checkbox" name="passive-element" value="火"> 火</label>
+                        <label><input type="checkbox" name="passive-element" value="水"> 水</label>
+                        <label><input type="checkbox" name="passive-element" value="風"> 風</label>
+                        <label><input type="checkbox" name="passive-element" value="無"> 無</label>
+                        <label><input type="checkbox" name="passive-element" value="光"> 光</label>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="field-group">
+                  <label for="monster-attack">攻撃力</label>
+                  <input id="monster-attack" type="number" placeholder="0" value="0" />
+                </div>
+
+                <div class="field-group">
+                  <label for="monster-defense">防御力</label>
+                  <input id="monster-defense" type="number" placeholder="0" value="0" />
+                </div>
+
+                <div class="field-group">
+                  <label for="monster-agility">素早さ</label>
+                  <input id="monster-agility" type="number" placeholder="0" value="0" />
+                </div>
+
+                <div class="field-group">
+                  <label for="monster-hp">HP</label>
+                  <input id="monster-hp" type="number" placeholder="0" value="0" />
+                </div>
+
+                <div class="field-group">
+                  <label for="monster-sp">SP</label>
+                  <input id="monster-sp" type="number" placeholder="0" value="0" />
+                </div>
+
+                <div class="field-group">
+                  <label for="monster-crt">運</label>
+                  <input id="monster-crt" type="number" placeholder="0" value="0" />
+                </div>
+
+                <div class="field-group full-width">
+                  <label>第2パッシブ対象（選択なしも可）</label>
+                  <div class="checkbox-group">
+                    <div class="checkbox-section">
+                      <h4>タイプ</h4>
+                      <div class="checkbox-list">
+                        <label><input type="checkbox" name="second-passive-race" value="防衛課"> 防衛課</label>
+                        <label><input type="checkbox" name="second-passive-race" value="特殊課"> 特殊課</label>
+                        <label><input type="checkbox" name="second-passive-race" value="機動課"> 機動課</label>
+                        <label><input type="checkbox" name="second-passive-race" value="サポート課"> サポート課</label>
+                        <label><input type="checkbox" name="second-passive-race" value="インテリ課"> インテリ課</label>
+                        <label><input type="checkbox" name="second-passive-race" value="ヒーロー課"> ヒーロー課</label>
+                        <label><input type="checkbox" name="second-passive-race" value="ダークヒーロー課"> ダークヒーロー課</label>
+                      </div>
+                    </div>
+
+                    <div class="checkbox-section">
+                      <h4>属性</h4>
+                      <div class="checkbox-list">
+                        <label><input type="checkbox" name="second-passive-element" value="闇"> 闇</label>
+                        <label><input type="checkbox" name="second-passive-element" value="火"> 火</label>
+                        <label><input type="checkbox" name="second-passive-element" value="水"> 水</label>
+                        <label><input type="checkbox" name="second-passive-element" value="風"> 風</label>
+                        <label><input type="checkbox" name="second-passive-element" value="無"> 無</label>
+                        <label><input type="checkbox" name="second-passive-element" value="光"> 光</label>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="field-group">
+                  <label for="monster-second-attack">第2パッシブ攻撃力</label>
+                  <input id="monster-second-attack" type="number" placeholder="0" value="0" />
+                </div>
+
+                <div class="field-group">
+                  <label for="monster-second-defense">第2パッシブ防御力</label>
+                  <input id="monster-second-defense" type="number" placeholder="0" value="0" />
+                </div>
+
+                <div class="field-group">
+                  <label for="monster-second-agility">第2パッシブ素早さ</label>
+                  <input id="monster-second-agility" type="number" placeholder="0" value="0" />
+                </div>
+
+                <div class="field-group">
+                  <label for="monster-second-hp">第2パッシブHP</label>
+                  <input id="monster-second-hp" type="number" placeholder="0" value="0" />
+                </div>
+
+                <div class="field-group">
+                  <label for="monster-second-sp">第2パッシブSP</label>
+                  <input id="monster-second-sp" type="number" placeholder="0" value="0" />
+                </div>
+
+                <div class="field-group">
+                  <label for="monster-second-crt">第2パッシブ運</label>
+                  <input id="monster-second-crt" type="number" placeholder="0" value="0" />
+                </div>
+
+                <div class="field-group">
+                  <label for="monster-wiki-url">WikiリンクURL</label>
+                  <input id="monster-wiki-url" type="url" placeholder="https://..." />
+                </div>
+
+                <div class="field-group">
+                  <label for="monster-image-url">画像URL</label>
+                  <input id="monster-image-url" type="url" placeholder="https://..." />
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="primary-btn">保存</button>
+                <button type="button" id="cancel-monster-edit" class="secondary-btn">キャンセル</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="monster-search-wrap">
+            <h2>ヒーロー検索</h2>
+            <div class="search-box">
+              <input type="text" id="monster-search-input" placeholder="ヒーロー名で検索..." maxlength="50" />
+            </div>
+            <div id="monster-search-results" class="monster-list"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="monster.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

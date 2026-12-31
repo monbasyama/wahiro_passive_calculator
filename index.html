@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ワーキングヒーローズ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body data-page="party">
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">ワーキングヒーローズ</p>
+          <h1>パッシブ比較・パーティー作成アプリ</h1>
+        </div>
+        <div class="topbar-actions">
+          <a href="how-to-use.html" class="secondary-btn inline-link"><i class="fas fa-question-circle" aria-hidden="true"></i>使い方</a>
+          <button id="party-compare-btn" class="secondary-btn"><i class="fas fa-scale-balanced" aria-hidden="true"></i>パーティー比較</button>
+          <button id="pdf-export-btn" class="primary-btn" style="flex-basis:100%"><i class="fas fa-file-pdf" aria-hidden="true"></i>PDF出力</button>
+          <a href="monster-search.html" class="secondary-btn inline-link" style="flex-basis:100%"><i class="fas fa-search" aria-hidden="true"></i>ヒーロー検索</a>
+          <button id="ai-search-btn" type="button" class="secondary-btn" style="flex-basis:100%" aria-expanded="false" aria-controls="ai-search-panel"><i class="fas fa-robot" aria-hidden="true"></i>AI検索</button>
+          <form id="ai-search-panel" class="ai-search-panel" hidden style="flex-basis:100%">
+            <div class="ai-panel-header"><i class="fas fa-robot" aria-hidden="true"></i>AI検索<span class="ai-panel-badge">AI</span><button type="button" id="ai-help-btn" class="ai-help-btn" aria-label="AI検索の使い方" aria-expanded="false" aria-controls="ai-help-panel"><i class="fas fa-question" aria-hidden="true"></i></button></div>
+            <div id="ai-help-panel" class="ai-help-panel" hidden>
+              <h3>AI検索の使い方</h3>
+              <p>ステータスを含む文章を入力すると、パッシブ反映後の値が高いパーティーを上位3つ提案します。チェックして「選択したパーティーを追加」で一覧に追加できます。</p>
+              <ul>
+                <li><b>ステータス</b>: 攻撃力 / 防御力 / 素早さ / HP / SP / 運（複数指定は合計）</li>
+                <li><b>タイプ・属性</b>: ヒーロー課、光 など。「ヒーロー課パッシブ」のように書くと、そのパッシブ対象を持つヒーローから選びます</li>
+                <li><b>含む</b>: 「〇〇を含む」「〇〇、△△を含む」で指定ヒーローを固定</li>
+                <li><b>除外</b>: 「〇〇以外」「〇〇と△△を除いて」で候補から除外</li>
+                <li><b>1体最大</b>: 「1体の素早さが最も高い」で1体の値が最大になる組み合わせ</li>
+                <li><b>ヒーロー指定</b>: 「〇〇の素早さが最も高くなる」で、そのヒーローの値を最大化</li>
+                <li><b>数値条件</b>: 「N体の素早さが100以上」「100〜150」「100から150」「200以下」「未満」「超」「100ちょうど」</li>
+              </ul>
+              <p class="ai-help-sub">入力例（タップで入力欄に入ります）</p>
+              <div class="ai-help-examples">
+                <button type="button" class="ai-example-btn">素早さのパッシブが高いパーティを作成して</button>
+                <button type="button" class="ai-example-btn">ヒーロー課パッシブでHPが高いパーティを作成して</button>
+                <button type="button" class="ai-example-btn">光パッシブで素早さが高いパーティを作成して</button>
+                <button type="button" class="ai-example-btn">近藤勇以外で攻撃力の高いヒーロー課パーティを教えて</button>
+                <button type="button" class="ai-example-btn">近藤勇を含む攻撃力、素早さが高いパーティ</button>
+                <button type="button" class="ai-example-btn">1体の素早さが最も高いパーティを教えて</button>
+                <button type="button" class="ai-example-btn">近藤勇の素早さが最も高くなるパーティ</button>
+                <button type="button" class="ai-example-btn">1体の素早さが100以上になるパーティを教えて</button>
+                <button type="button" class="ai-example-btn">3体のHPが130以上になるパーティを教えて</button>
+                <button type="button" class="ai-example-btn">2体の攻撃力が50〜60のパーティ</button>
+              </div>
+            </div>
+            <div id="ai-chat-log" class="ai-chat-log" aria-live="polite"></div>
+            <textarea id="ai-chat-input" class="ai-chat-input" rows="3" maxlength="200" placeholder="AIへの質問を入力&#10;例: 素早さのパッシブが高いパーティを作成して" autocomplete="off"></textarea>
+            <ul id="ai-chat-suggest" class="ai-chat-suggest" role="listbox" aria-label="ヒーロー名の候補" hidden></ul>
+            <div class="ai-chat-actions">
+              <button type="button" id="ai-chat-clear" class="ai-clear-btn" aria-label="チャット結果をクリア"><i class="fas fa-eraser" aria-hidden="true"></i>クリア</button>
+              <button type="submit" class="ai-send-btn"><i class="fas fa-paper-plane" aria-hidden="true"></i>AIに送信</button>
+            </div>
+          </form>
+          <button id="party-refresh-data" type="button" class="secondary-btn" style="flex-basis:100%"><i class="fas fa-sync-alt" aria-hidden="true"></i>最新データ取得</button>
+        </div>
+        <span class="app-version" id="app-version">ver 1.0</span>
+      </header>
+
+      <aside class="utility-sidebar" aria-label="管理者メニュー">
+        <a href="monster-manager.html" id="monster-manager-link">管理者メニュー</a>
+      </aside>
+
+      <main>
+        <section id="party-builder-section" class="panel active-panel">
+          <div class="section-header">
+            <h2>パーティー一覧</h2>
+            <button id="add-party-btn" class="secondary-btn"><i class="fas fa-circle-plus" aria-hidden="true"></i>パーティー追加</button>
+            <button id="clear-parties-btn" class="danger-btn" type="button"><i class="fas fa-trash" aria-hidden="true"></i>クリア</button>
+          </div>
+
+          <div id="parties-container" class="parties-container"></div>
+        </section>
+      </main>
+    </div>
+
+    <script src="monster.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
