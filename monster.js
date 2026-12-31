@@ -37,7 +37,16 @@ const MONSTER_IMAGE_URLS = {
   'コロンブス': 'https://monbasyama.github.io/wahiro_passive_calculator/images/columbus.svg',
   'ハンムラビ': 'https://monbasyama.github.io/wahiro_passive_calculator/images/hammurabi.svg',
   '真田幸村': 'https://monbasyama.github.io/wahiro_passive_calculator/images/sanada-yukimura.svg',
-  '諸葛孔明': 'https://monbasyama.github.io/wahiro_passive_calculator/images/shokatsu-komei.svg'
+  '諸葛孔明': 'https://monbasyama.github.io/wahiro_passive_calculator/images/shokatsu-komei.svg',
+  '聖夜ナイチンゲール': 'https://monbasyama.github.io/wahiro_passive_calculator/images/seiya-nightingale.svg',
+  'サンタクロース': 'https://monbasyama.github.io/wahiro_passive_calculator/images/santa-claus.svg',
+  '前田慶次（ゾンビメイク）': 'https://monbasyama.github.io/wahiro_passive_calculator/images/maeda-keiji-zombie.svg',
+  '斎藤一': 'https://monbasyama.github.io/wahiro_passive_calculator/images/saito-hajime.svg',
+  '風魔小太郎': 'https://monbasyama.github.io/wahiro_passive_calculator/images/fuma-kotaro.svg',
+  '怪電フランケンシュタイン': 'https://monbasyama.github.io/wahiro_passive_calculator/images/kaiden-frankenstein.svg',
+  '猿飛佐助': 'https://monbasyama.github.io/wahiro_passive_calculator/images/sarutobi-sasuke.svg',
+  '豊臣秀吉': 'https://monbasyama.github.io/wahiro_passive_calculator/images/toyotomi-hideyoshi.svg',
+  '沖田総司': 'https://monbasyama.github.io/wahiro_passive_calculator/images/okita-soji.svg'
 };
 
 const MONSTER_WIKI_URLS = {
@@ -64,13 +73,20 @@ const MONSTER_WIKI_URLS = {
 const MONSTER_DATA = `
 浦島太郎|ヒーロー課|水|ヒーロー課|6|0|0|0|0|2|水|6|0|0|0|0|2
 出雲阿国|サポート課|無|光＆無|0|3|0|0|2|0
+沖田総司|ヒーロー課|光|ヒーロー課|0|0|5|0|0|10|光|0|0|5|0|0|10
 ジャックザリパー|ダークヒーロー課|闇|ダークヒーロー課|5|0|3|0|0|0|闇|5|0|3|0|0|0
 ジャンヌダルク|サポート課|光||0|0|0|0|0|0|光|0|4|0|0|1|0
 コロンブス|機動課|水||0|0|0|0|0|0|水|0|0|3|0|2|0
 金太郎|特殊課|風||0|0|0|0|0|0|風|1|0|3|1|0|0
+怪電風魔小太郎|ヒーロー課|風|ヒーロー課|3|3|6|0|0|0|風|3|3|6|0|0|0
+フランケンシュタイン|特殊課|闇||0|0|0|0|0|0|闇|0|5|0|0|0|0
 ケット・シー|機動課|風|機動課|5|0|0|0|0|0
+斎藤一|ヒーロー課|闇|ヒーロー課|8|7|0|0|0|0|闇|8|7|0|0|0|0
+サンタクロース|ヒーロー課|無|ヒーロー課|0|10|0|8|0|0
+猿飛佐助|インテリ課|風||0|0|0|0|0|0|風|0|0|5|0|0|0
 スパルタクス|防衛課|水||0|0|0|0|0|0|水|2|3|0|0|0|0
 ニコラ・テスラ|ダークヒーロー課|光|ダークヒーロー課|2|2|0|0|3|1|光|2|2|0|0|3|1
+聖夜ナイチンゲール|サポート課|光|サポート課|0|0|0|0|5|0
 ナイチンゲール|サポート課|水||0|0|0|0|0|0|水|0|1|4|0|0|0
 ノストラダムス|インテリ課|光|インテリ課|0|0|5|0|0|0
 ハンムラビ|ヒーロー課|火|ヒーロー課|4|0|0|4|0|0|火|4|0|0|4|0|0
@@ -84,10 +100,12 @@ const MONSTER_DATA = `
 ロビン・フッド|ヒーロー課|風|ヒーロー課|2|2|2|0|0|2|風|2|2|2|0|0|2
 真田幸村|防衛課|火|防衛課|5|0|0|0|0|0
 諸葛孔明|サポート課|火|火＆光|4|0|0|0|1|0
-前田慶次|防衛課|無||0|0|0|0|0|0|無|0|0|0|5|0|0
+前田慶次（ゾンビメイク）|特殊課|闇|特殊課|2|0|3|0|0|0
+前田慶次|防衛課前田慶次|防衛課|無||0|0|0|0|0|0|無|0|0|0|5|0|0
 小泉八雲|インテリ課|闇||0|0|0|0|0|0|闇|3|0|0|0|2|0
 平賀源内|ヒーロー課|光|ヒーロー課|5|0|0|3|0|0|光|5|0|0|3|0|0
 本多忠勝|機動課|無|機動課|3|0|0|2|0|0
+豊臣秀吉|ヒーロー課|風|ヒーロー課|6|3|3|0|0|0|風|6|3|3|0|0|0
 桃太郎|防衛課|火|防衛課|0|5|0|0|0|0
 武田信玄|特殊課|火|特殊課|0|0|0|0|5|0
 石川五右衛門|インテリ課|無||0|0|0|0|0|0|無|1|0|0|4|0|0
